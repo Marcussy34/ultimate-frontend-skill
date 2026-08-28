@@ -32,12 +32,12 @@ Registry items declare their own npm dependencies — the CLI installs them auto
 
 | Library | Best at | Install (verified) |
 |---|---|---|
-| **Magic UI** (magicui.design) | Marquees, bento grids, globes, animated text, hero effects — the landing-page workhorse | Same process as shadcn; direct URL form: `npx shadcn@latest add "https://magicui.design/r/<name>"` (registry serves shadcn schema). Pro tier = paid blocks/templates |
-| **Aceternity UI** (ui.aceternity.com) | Award-bait: spotlights, 3D cards, hero parallax, moving borders, lamp effects | `npx shadcn@latest add [component-or-url]` per component page |
+| **Magic UI** (magicui.design) | Marquees, bento grids, globes, animated text, hero effects — the landing-page workhorse | `npx shadcn@latest add @magicui/marquee`; direct URL form `npx shadcn@latest add "https://magicui.design/r/<name>"` also works (registry serves shadcn schema). Pro tier = paid blocks/templates |
+| **Aceternity UI** (ui.aceternity.com) | Award-bait: spotlights, 3D cards, hero parallax, moving borders, lamp effects | Namespaced, shown per component page: `npx shadcn@latest add @aceternity/infinite-moving-cards` |
 | **Kokonut UI** (kokonutui.com) | Polished cards, buttons, inputs, AI-chat components (~100, Tailwind v4) | Namespace `@kokonutui` (config above), then `npx shadcn@latest add @kokonutui/particle-button` |
 | **Animate UI** (animate-ui.com) | Animated primitives, components, and icons as a distribution (Vercel OSS) | `npx shadcn@latest init` then `npx shadcn@latest add @animate-ui/primitives-texts-sliding-number` (browse docs for names) |
 | **React Bits** (reactbits.dev) | Physics/canvas-feel interactive pieces: Aurora, particles, text effects. Vite/Next/Astro/Remix | `npx shadcn@latest add @react-bits/Aurora-TS-TW` (variants: `-TS-TW` = TypeScript+Tailwind; jsrepo alternative offered) |
-| **21st.dev** | Marketplace aggregating many shadcn-style registries — search when the above lack a component | Per-component install command shown on each listing page |
+| **21st.dev** | Marketplace aggregating many shadcn-style registries — search when the above lack a component | URL form per listing: `npx shadcn@latest add "https://21st.dev/r/<author>/<component>"`. Quality varies by author — review before re-theming |
 
 Re-theme every accent to project tokens after install — a pasted component keeping its demo palette is slop.
 
@@ -45,22 +45,22 @@ Re-theme every accent to project tokens after install — a pasted component kee
 
 | Library | Best at | Install (verified) |
 |---|---|---|
-| **Tremor** (tremor.so) | Charts, KPI cards, dashboard blocks | Both models offered: copy-paste components and npm package; blocks at blocks.tremor.so |
+| **Tremor** (tremor.so, Vercel-owned) | Charts, KPI cards, dashboard blocks | Copy-paste ("Tremor Raw", React 18.2+, Tailwind v4) is the current model — the `@tremor/react` npm package is legacy; don't start new work on it. Blocks at blocks.tremor.so |
 | **Bklit UI** (bklit.com) | Design-engineered data-viz components (Vercel OSS; used by Motion, Prisma) | shadcn trusted registry, namespace `@bklit` — prereq `npx shadcn@latest init`, config per bklit.com/docs/installation |
 
 Pair with the `dataviz` skill for chart design rules.
 
 ## Tooling
 
-- **tweakcn** (tweakcn.com) — open-source visual theme editor for shadcn/ui (endorsed by shadcn). Build the palette at tweakcn.com/editor/theme, export CSS variables into the project. Use after `brand-design` decides direction.
+- **tweakcn** (tweakcn.com) — open-source visual theme editor for shadcn/ui (endorsed by shadcn). Build the palette at tweakcn.com/editor/theme, then apply via `npx shadcn@latest add https://tweakcn.com/r/themes/<theme-id>` or copy the CSS variables. Use after `brand-design` decides direction.
 
 ## Alternative base systems (do NOT mix with shadcn)
 
 Reach for these only when a project explicitly standardizes on them:
 
-- **HeroUI** (heroui.com) — full React design system, `npm install @heroui/react` (v3). Own theming/runtime.
-- **DaisyUI** (daisyui.com) — Tailwind plugin, class-based components: `npm i -D daisyui@latest`, then in CSS: `@import "tailwindcss"; @plugin "daisyui";` (v5). Framework-agnostic.
-- **Origin UI** — pivoted: now a Base UI-based library at coss.com/ui ("particles", 508 components). No longer shadcn-compatible copy-paste — treat as its own system.
+- **HeroUI** (heroui.com, ex-NextUI) — full React design system on React Aria. v3 (Tailwind v4 + React 19 native): `npm i @heroui/styles @heroui/react`. Legacy v2 lives at v2.heroui.com. Own theming/runtime.
+- **DaisyUI** (daisyui.com) — Tailwind plugin, class-based components: `npm i -D daisyui@latest`, then in CSS: `@import "tailwindcss"; @plugin "daisyui";` (v5). Framework-agnostic, zero JS (no ARIA behavior — you wire interactivity).
+- **coss ui** (formerly Origin UI; coss.com/ui) — 500+ "particles" built on Base UI, not Radix. Installs through the shadcn CLI with its own style: `npx shadcn@latest init @coss/style`, then `npx shadcn@latest add @coss/ui` or per-component `@coss/button`. Its primitive and style layer differ from stock shadcn — adopt as the project's base deliberately, never sprinkled into a Radix/shadcn project.
 
 ## Not registries
 

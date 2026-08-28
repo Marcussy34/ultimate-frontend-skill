@@ -11,7 +11,7 @@ Which motion tool for which job. Verified 2026-08-28 (npm versions + live docs).
 | Smooth/inertia scrolling | **Lenis** | Purpose-built, pairs with both |
 | Pre-built animated components (aurora, particles, sliding numbers) | React Bits / Animate UI | Install, don't rebuild — see component-registries.md |
 | Vector motion assets (hero illustrations, loaders) | dotLottie | Designer-made motion at runtime |
-| Animated micro icons (menu↔close, heart) | useAnimations | Ready-made Lottie icon verbs |
+| Animated micro icons (menu↔close, heart) | Animate UI icons; useAnimations (legacy) | Ready-made icon verbs |
 
 One scroll system per page. Never run GSAP ScrollTrigger and Motion scroll animations on the same scroll container.
 
@@ -23,9 +23,10 @@ npm install motion        # v13.x
 
 ```tsx
 import { motion, AnimatePresence } from "motion/react"
+// in React Server Components: import * as motion from "motion/react-client"
 ```
 
-Choose Motion when animation state lives in React (props, presence, gestures). Full patterns: [animation-recipes.md](animation-recipes.md).
+`framer-motion` is the legacy package — uninstall it and swap imports when migrating. Choose Motion when animation state lives in React (props, presence, gestures). Full patterns: [animation-recipes.md](animation-recipes.md).
 
 ## GSAP (scroll cinematics)
 
@@ -53,10 +54,15 @@ Choose GSAP when the scroll position IS the timeline (scrub/pin), for choreograp
 ## Lenis (smooth scroll)
 
 ```bash
-npm install lenis         # v1.3.x
+npm install lenis         # v1.3.x — old @studio-freight/lenis + react-lenis are deprecated
 ```
 
-Wrap the app per lenis docs; when combining with ScrollTrigger, drive ScrollTrigger updates from Lenis's raf loop (documented pattern in both libraries). Skip smooth scroll on dense dashboard/app UIs — it belongs on marketing/narrative pages.
+```tsx
+import { ReactLenis, useLenis } from "lenis/react"
+import "lenis/dist/lenis.css"
+```
+
+When combining with ScrollTrigger, drive ScrollTrigger updates from Lenis's raf loop (documented pattern in both libraries). Skip smooth scroll on dense dashboard/app UIs — it belongs on marketing/narrative pages.
 
 ## Lottie / dotLottie
 
@@ -71,10 +77,6 @@ import { DotLottieReact } from "@lottiefiles/dotlottie-react"
 
 Source assets: lottiefiles.com marketplace or designer exports. Prefer `.lottie` over `.json` (smaller).
 
-## useAnimations (micro icons)
+## useAnimations (micro icons — legacy)
 
-```bash
-npm install react-useanimations      # v2.10.x
-```
-
-~30 ready-made animated icon verbs (menu, heart, bookmark, loading). Catalog: useanimations.com. Use for interactive icon states instead of hand-rolling.
+~30 ready-made animated icon verbs (menu, heart, bookmark, loading) at useanimations.com. **Unmaintained**: `react-useanimations` last published Dec 2022, React 19 untested. Prefer Animate UI's animated icons or dotLottie assets; reach for this only when its exact icon verb is irreplaceable.

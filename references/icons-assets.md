@@ -2,7 +2,7 @@
 
 ## Icon precedence (user rule — CLAUDE.md)
 
-1. **Iconsax** (iconsax.io) — the default for all icons. React package: `iconsax-reactjs` (use `iconsax-react` only if the repo already depends on it; both exist on npm). Flutter: `iconsax-flutter`.
+1. **Iconsax** (iconsax.io) — the default for all icons. React package: `iconsax-reactjs` (`iconsax-react` is unmaintained — last publish May 2022 — use it only if the repo already depends on it). Lusaxweb's official npm `iconsax` ships a framework-agnostic `<iconsax-icon>` web component. Flutter: `iconsax-flutter`.
 
 ```bash
 npm install iconsax-reactjs
@@ -41,4 +41,4 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-sans" })
 ## Motion assets
 
 - Animated vector assets (hero illustrations, loaders): dotLottie via `@lottiefiles/dotlottie-react` — see animation-routing.md.
-- Micro animated icons (menu↔close, heart burst): useAnimations (useanimations.com) ships Lottie files for common UI verbs.
+- Micro animated icons (menu↔close, heart burst): Animate UI's icon set first; useAnimations (useanimations.com) has more verbs but is unmaintained since 2022 — see animation-routing.md.

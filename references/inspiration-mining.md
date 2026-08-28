@@ -7,8 +7,9 @@ Turn "make it look award-winning" into a concrete direction. Use the `firecrawl`
 | Source | Best for | Access notes |
 |---|---|---|
 | **Awwwards** (awwwards.com) | Cutting-edge full sites, motion-heavy, award language | Free to browse; scrape winner lists + site pages for structure notes |
-| **Godly** (godly.website) | Curated minimal/astonishing web design, fast to scan | Free |
-| **Landingfolio** (landingfolio.com) | Landing pages by section type (hero, pricing, FAQ) | Free tier; good for section-level patterns |
+| **Recent.design** (recent.design — formerly Godly; godly.website redirects there) | Curated minimal/astonishing web design, fast to scan | Free, highly scrapeable |
+| **Curated.design** | 2,200+ tagged live production sites, filterable by style | Free browse, highly scrapeable; paid tier adds a sections library |
+| **Landingfolio** (landingfolio.com) | Landing pages by section type (hero, pricing, FAQ) | Free browsing; component code sits behind the paid All-Access tier |
 | **Mobbin** (mobbin.com) | Real app/product UI flows and patterns | Largely paywalled screenshots — use for flow/pattern names, not scraping |
 | **Dribbble** (dribbble.com) | Visual style, color, typography moods | Image-heavy; scrape titles/tags for vocabulary, view images via browser when needed |
 
@@ -19,7 +20,7 @@ Turn "make it look award-winning" into a concrete direction. Use the `firecrawl`
 
 ```bash
 firecrawl search "awwwards site of the day <product-type>" --limit 5
-firecrawl scrape https://godly.website --formats markdown
+firecrawl scrape https://recent.design --formats markdown
 ```
 
 3. **Extract per reference site** (3–5 sites): layout archetype, nav treatment, hero composition, palette family, type pairing character, motion character (what moves and how much), one signature move worth stealing.
